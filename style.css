@@ -1,0 +1,80 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.sidebar {
+  width: 60px;
+  height: 100%;
+  background-color: #0d47a1;
+  padding: 20px;
+  
+}
+
+.contenedor {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+.contenido {
+  flex: 1;
+  padding: 40px;
+}
+
+h2 {
+  color: #0d47a1;
+  margin-bottom: 5px;
+}
+
+p {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.formulario {
+  background: #eaf1fa;
+  padding: 20px;
+  border-radius: 10px;
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.formulario input,
+.formulario select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.agendar {
+  background: #90caf9;
+  color: #000;
+}
+
+.confirmar {
+  background: #0d47a1;
+  color: #fff;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Nueva Solicitud</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="contenedor">
+    <main class="contenido">
+      <h2>AGENDAR NUEVA SOLICITUD</h2>
+      <p>
+        Ingresar los datos tal como los brinde el estudiante. 
+        Recordar verificar curso, división y horario antes de confirmar.
+      </p>
+
+      <form id="reservaForm" class="formulario">
+        
+        <!--Cartel que marque error si alguno de los requisitos no se cumple-->
+        <label for="nombre_apellido">Nombre y Apellido</label>
+        <input type="text" id="nombre_apellido" placeholder="Ingrese su nombre y apellido" required>
+
+        <label for="curso_division">Curso y División</label>
+        <select id="curso_division" required>
+          <option value="1° 1°">1° 1°</option>
+          <option value="1° 2°">1° 2°</option>
+          <option value="1° 3°">1° 3°</option>
+          <option value="2° 1°">2° 1°</option>
+          <option value="2° 2°">2° 2°</option>
+          <option value="2° 3°">2° 3°</option>
+          <option value="3° 1°">3° 1°</option>
+          <option value="3° 2°">3° 2°</option>
+          <option value="3° 3°">3° 3°</option>
+          <option value="4° 1°">4° 1°</option>
+          <option value="4° 2°">4° 2°</option>
+          <option value="4° 3°">4° 3°</option>
+          <option value="5° 1°">5° 1°</option>
+          <option value="5° 2°">5° 2°</option>
+          <option value="5° 3°">5° 3°</option>
+          <option value="6° 1°">6° 1°</option>
+          <option value="6° 2°">6° 2°</option>
+          <option value="6° 3°">6° 3°</option>
+          <option value="7° 1°">7° 1°</option>
+          <option value="7° 2°">7° 2°</option>
+          <option value="7° 3°">7° 3°</option>
+        </select>
+
+        <label for="insumos">Insumos</label>
+        <input type="text" id="insumos" placeholder="Insumos" required>
+
+        <label for="dia_horario">Día y Horario</label>
+        <input type="datetime-local" id="dia_horario" required>
+
+        <div class="botones">
+          <button type="reset" class="agendar">AGENDAR</button>
+          <button type="submit" class="confirmar">CONFIRMAR</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
