@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Préstamos - Pañol Escolar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      max-width: 600px;
+      background: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Registro de Préstamos</h1>
+  
+  <form id="formPrestamo">
+    <label>Nombre y Apellido del que retira:</label>
+    <input type="text" id="nombreRetira" required>
+
+    <label>Curso:</label>
+    <select id="curso" required>
+      <option value="">Seleccionar curso</option>
+      <optgroup label="1° Año">
+        <option value="1°1ra">1° 1ra</option>
+        <option value="1°2da">1° 2da</option>
+        <option value="1°3ra">1° 3ra</option>
+      </optgroup>
+      <optgroup label="2° Año">
+        <option value="2°1ra">2° 1ra</option>
+        <option value="2°2da">2° 2da</option>
+        <option value="2°3ra">2° 3ra</option>
+      </optgroup>
+      <optgroup label="3° Año">
+        <option value="3°1ra">3° 1ra</option>
+        <option value="3°2da">3° 2da</option>
+        <option value="3°3ra">3° 3ra</option>
+      </optgroup>
+      <optgroup label="4° Año">
+        <option value="4°1ra">4° 1ra</option>
+        <option value="4°2da">4° 2da</option>
+        <option value="4°3ra">4° 3ra</option>
+      </optgroup>
+      <optgroup label="5° Año">
+        <option value="5°1ra">5° 1ra</option>
+        <option value="5°2da">5° 2da</option>
+        <option value="5°3ra">5° 3ra</option>
+      </optgroup>
+      <optgroup label="6° Año">
+        <option value="6°1ra">6° 1ra</option>
+        <option value="6°2da">6° 2da</option>
+        <option value="6°3ra">6° 3ra</option>
+      </optgroup>
+      <optgroup label="7° Año">
+        <option value="7°1ra">7° 1ra</option>
+        <option value="7°2da">7° 2da</option>
+        <option value="7°3ra">7° 3ra</option>
+      </optgroup>
+    </select>
+
+    <label>Registrado por (Nombre y Apellido):</label>
+    <input type="text" id="registradoPor" required>
+
+    <label>Insumos que lleva:</label>
+    <textarea id="insumos" rows="3" placeholder="Ejemplo: destornillador, tester, cables..." required></textarea>
+
+    <label>Fecha del préstamo:</label>
+    <input type="date" id="fecha" required>
+
+    <label>Hora de devolución estimada:</label>
+    <input type="time" id="hora" required>
+
+    <button type="submit">Guardar préstamo</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('formPrestamo');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const prestamo = {
+        nombreRetira: document.getElementById('nombreRetira').value,
+        curso: document.getElementById('curso').value,
+        registradoPor: document.getElementById('registradoPor').value,
+        insumos: document.getElementById('insumos').value,
+        fecha: document.getElementById('fecha').value,
+        hora: document.getElementById('hora').value
+      };
+
+      // Guardar en LocalStorage
+      let prestamos = JSON.parse(localStorage.getItem('prestamos')) || [];
+      prestamos.push(prestamo);
+      localStorage.setItem('prestamos', JSON.stringify(prestamos));
+
+      alert('✅ Préstamo guardado con éxito.');
+      form.reset();
+      window.location.href = 'prestamos.html';
+    });
+  </script>
+</body>
+</html>

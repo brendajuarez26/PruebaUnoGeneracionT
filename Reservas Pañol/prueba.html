@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calendario - Reserva de insumos (Escuela 742)</title>
+
+  <!-- FullCalendar v5 (CSS + JS) -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+
+  <style>
+    :root{
+      --accent:#07657a;
+      --muted:#6b6b6b;
+      --bg:#f7f8f9;
+      --card:#ffffff;
+      --radius:8px;
+      --max-width:1100px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:var(--bg);
+      color:#222;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .app {
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    /* Header / navbar */
+    header {
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    .logo {
+      width:52px;
+      height:52px;
+      border-radius:8px;
+      background:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+    }
+    header h1 {
+      margin:0;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    /* Calendar container */
+    #calendar {
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    /* Modal */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.35);
+      display:none;
+      align-items:flex-start;
+      justify-content:center;
+      padding:30px;
+      z-index:999;
+      overflow:auto;
+    }
+    .modal {
+      width:720px;
+      max-width:calc(100% - 40px);
+      background:var(--card);
+      border-radius:10px;
+      padding:20px 24px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+    .modal h2 {
+      margin:6px 0 18px 0;
+      font-size:34px;
+      font-weight:300;
+    }
+
+    .form-row {
+      display:flex;
+      gap:14px;
+      margin-bottom:12px;
+    }
+    .form-col {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+    }
+
+    label{
+      font-size:15px;
+      margin-bottom:6px;
+      color:var(--muted);
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+      border:1px solid #cfcfcf;
+      padding:10px 12px;
+      border-radius:6px;
+      font-size:15px;
+      background:#fff;
+    }
+    textarea {
+      min-height:140px;
+      resize:vertical;
+    }
+
+    .inline {
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .small {
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .checkbox {
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .items-list {
+      border:1px dashed #ddd;
+      padding:8px;
+      border-radius:6px;
+      min-height:44px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .chip {
+      background:#f1f9fb;
+      border-radius:16px;
+      padding:6px 10px;
+      font-size:14px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .chip button {
+      background:transparent;
+      border:none;
+      cursor:pointer;
+      color:#666;
+      font-weight:700;
+    }
+
+    .modal-actions {
+      display:flex;
+      gap:12px;
+      margin-top:18px;
+      align-items:center;
+    }
+    .btn {
+      padding:10px 16px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-size:15px;
+    }
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid transparent;
+    }
+    .danger{
+      background:#c62b2b;
+      color:white;
+    }
+
+    /* event preview */
+    .fc-event {
+      cursor: pointer;
+    }
+
+    /* small responsive */
+    @media (max-width:740px){
+      .form-row { flex-direction:column; }
+      .modal { width:100%; padding:16px; }
+      .modal h2 { font-size:28px; }
+    }
+  </style>
+</head>
+<body>
+
+   
+
+  <div class="contenedor">
+  <div class="app">
+    <header>
+      <div class="logo">742</div>
+      <div>
+        <h1>Reserva de insumos — Escuela 742</h1>
+        <div class="small">Calendario de préstamos y reservas</div>
+      </div>
+    </header>
+
+    <div id="calendar"></div>
+  </div>
+
+  <!-- Modal formulario -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <h2>Agregar evento</h2>
+
+      <form id="eventForm">
+        <div class="form-row">
+          <div class="form-col" style="flex:2">
+            <label>* Nombre del evento</label>
+            <input type="text" id="title" required placeholder="Ej: Préstamo de proyectores">
+          </div>
+          <div style="width:160px">
+            <label>* Calendario</label>
+            <select id="calendarSelect" required>
+              <option value="general">General</option>
+              <option value="aulas">Aulas</option>
+              <option value="materiales">Materiales</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Descripción</label>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="flex:1">
+            <div style="display:flex; gap:12px; margin-bottom:8px;">
+              <button type="button" class="btn btn-ghost" onclick="formatText('bold')"><b>B</b></button>
+              <button type="button" class="btn btn-ghost" onclick="formatText('italic')"><i>I</i></button>
+              <button type="button" class="btn btn-ghost" onclick="formatText('underline')"><u>U</u></button>
+            </div>
+            <textarea id="description" maxlength="1200"></textarea>
+          </div>
+          <div style="width:110px; text-align:right;">
+            <div class="small">Caracteres restantes:</div>
+            <div id="charCount">1200</div>
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-top:12px;">
+          <div class="form-col">
+            <label><input type="checkbox" id="allDay"> Todo el día</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label>* Fecha de inicio</label>
+            <input type="date" id="startDate" required>
+          </div>
+          <div class="form-col">
+            <label>* Hora de inicio</label>
+            <input type="time" id="startTime" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label>* Fecha de finalización</label>
+            <input type="date" id="endDate" required>
+          </div>
+          <div class="form-col">
+            <label>* Hora de finalización</label>
+            <input type="time" id="endTime" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label>* Quien retira (Nombre y Apellido)</label>
+            <input type="text" id="retira" required placeholder="Ej: Ana Pérez">
+          </div>
+
+          <div class="form-col">
+            <label>* Curso</label>
+            <select id="curso" required>
+              <!-- generar opciones 1° a 7° con A/B/C -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label>Quien registra (Nombre y Apellido)</label>
+            <input type="text" id="registra" placeholder="Ej: Lucía Gómez">
+          </div>
+
+          <div class="form-col">
+            <label>Lugar</label>
+            <select id="lugar">
+              <option value="Ninguno">Ninguno</option>
+              <option value="Depósito">Depósito</option>
+              <option value="Aula">Aula</option>
+              <option value="Sala de profesores">Sala de profesores</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label>Insumos (agregar varios)</label>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="text" id="itemInput" placeholder="Ej: 1 proyector">
+            <button type="button" class="btn" id="addItemBtn">Agregar</button>
+          </div>
+          <div class="items-list" id="itemsList"></div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label><input type="checkbox" id="emailReminder"> Recordatorio de correo electrónico</label>
+        </div>
+        <div style="margin-top:6px;">
+          <label><input type="checkbox" id="addOrganizer"> Agregar la información del organizador del evento</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Guardar</button>
+          <button type="button" class="btn" id="cancelBtn">Cancelar</button>
+          <button type="button" class="btn danger" id="deleteBtn" style="display:none;margin-left:auto">Eliminar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- utilidades y estado ---
+    const modal = document.getElementById('modalBackdrop');
+    const form = document.getElementById('eventForm');
+    const charCount = document.getElementById('charCount');
+    const description = document.getElementById('description');
+    const itemsList = document.getElementById('itemsList');
+    const itemInput = document.getElementById('itemInput');
+    const addItemBtn = document.getElementById('addItemBtn');
+    const deleteBtn = document.getElementById('deleteBtn');
+    let currentEventId = null; // id del evento en edición
+    let items = [];
+
+    // rellenar select curso (1° a 7° con A/B/C)
+    const cursoSelect = document.getElementById('curso');
+    for (let grado = 1; grado <= 7; grado++) {
+      ['A','B','C'].forEach(div => {
+        const opt = document.createElement('option');
+        opt.value = `${grado}° ${div}`;
+        opt.textContent = `${grado}° ${div}`;
+        cursoSelect.appendChild(opt);
+      });
+    }
+
+    // contador de caracteres
+    description.addEventListener('input', () => {
+      charCount.textContent = 1200 - description.value.length;
+    });
+
+    addItemBtn.addEventListener('click', () => {
+      const v = itemInput.value.trim();
+      if (!v) return;
+      items.push(v);
+      itemInput.value = '';
+      renderItems();
+    });
+
+    function renderItems(){
+      itemsList.innerHTML = '';
+      items.forEach((it, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.innerHTML = `<span>${it}</span>`;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '✕';
+        btn.addEventListener('click', () => {
+          items.splice(idx,1);
+          renderItems();
+        });
+        chip.appendChild(btn);
+        itemsList.appendChild(chip);
+      });
+    }
+
+    // simple formatting (no rich html editor, solo wrapper markers)
+    function formatText(type){
+      const el = description;
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const val = el.value;
+      const selected = val.substring(start,end) || '';
+      let wrap;
+      if(type==='bold') wrap = ['**','**'];
+      if(type==='italic') wrap = ['*','*'];
+      if(type==='underline') wrap = ['__','__'];
+      const newVal = val.substring(0,start)+wrap[0]+selected+wrap[1]+val.substring(end);
+      el.value = newVal;
+      el.dispatchEvent(new Event('input'));
+    }
+
+    // --- FullCalendar init ---
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+
+      const stored = JSON.parse(localStorage.getItem('escuela742_events') || '[]');
+
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
+        },
+        selectable: true,
+        navLinks: true,
+        select: function(info) {
+          openModalForNew(info.startStr, info.endStr);
+        },
+        events: stored,
+        eventClick: function(info) {
+          openModalForEdit(info.event);
+        },
+        eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+        height: 'auto',
+      });
+
+      calendar.render();
+
+      // helper: add event to calendar and persist
+      function saveEventToCalendar(eventObj){
+        calendar.addEvent(eventObj);
+        persistEvents();
+      }
+
+      // persist
+      function persistEvents(){
+        const evts = calendar.getEvents().map(e => {
+          return {
+            id: e.id,
+            title: e.title,
+            start: e.start ? e.start.toISOString() : null,
+            end: e.end ? e.end.toISOString() : null,
+            allDay: e.allDay,
+            extendedProps: e.extendedProps
+          };
+        });
+        localStorage.setItem('escuela742_events', JSON.stringify(evts));
+      }
+
+      // open modal para nuevo
+      window.openModalForNew = function(startStr, endStr){
+        currentEventId = null;
+        document.getElementById('title').value = '';
+        document.getElementById('calendarSelect').value = 'general';
+        document.getElementById('description').value = '';
+        document.getElementById('startDate').value = startStr ? startStr.split('T')[0] : '';
+        document.getElementById('endDate').value = endStr ? endStr.split('T')[0] : startStr ? startStr.split('T')[0] : '';
+        document.getElementById('startTime').value = '';
+        document.getElementById('endTime').value = '';
+        document.getElementById('retira').value = '';
+        document.getElementById('registra').value = '';
+        document.getElementById('lugar').value = 'Ninguno';
+        document.getElementById('allDay').checked = false;
+        document.getElementById('emailReminder').checked = false;
+        document.getElementById('addOrganizer').checked = false;
+        items = [];
+        renderItems();
+        deleteBtn.style.display = 'none';
+        showModal();
+      };
+
+      // open modal para edición
+      window.openModalForEdit = function(ev){
+        currentEventId = ev.id;
+        document.getElementById('title').value = ev.title || '';
+        document.getElementById('calendarSelect').value = ev.extendedProps.calendar || 'general';
+        document.getElementById('description').value = ev.extendedProps.description || '';
+        document.getElementById('startDate').value = formatDateInput(ev.start);
+        document.getElementById('endDate').value = formatDateInput(ev.end || ev.start);
+        if(ev.allDay){
+          document.getElementById('startTime').value = '';
+          document.getElementById('endTime').value = '';
+        } else {
+          document.getElementById('startTime').value = formatTimeInput(ev.start);
+          document.getElementById('endTime').value = formatTimeInput(ev.end || ev.start);
+        }
+        document.getElementById('retira').value = ev.extendedProps.retira || '';
+        document.getElementById('registra').value = ev.extendedProps.registra || '';
+        document.getElementById('lugar').value = ev.extendedProps.lugar || 'Ninguno';
+        document.getElementById('allDay').checked = !!ev.allDay;
+        document.getElementById('emailReminder').checked = !!ev.extendedProps.emailReminder;
+        document.getElementById('addOrganizer').checked = !!ev.extendedProps.addOrganizer;
+        items = ev.extendedProps.items ? [...ev.extendedProps.items] : [];
+        renderItems();
+        deleteBtn.style.display = 'inline-block';
+        showModal();
+      };
+
+      // helpers de fechas
+      function formatDateInput(d){
+        if(!d) return '';
+        const dt = new Date(d);
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth()+1).padStart(2,'0');
+        const day = String(dt.getDate()).padStart(2,'0');
+        return `${y}-${m}-${day}`;
+      }
+      function formatTimeInput(d){
+        if(!d) return '';
+        const dt = new Date(d);
+        const hh = String(dt.getHours()).padStart(2,'0');
+        const mm = String(dt.getMinutes()).padStart(2,'0');
+        return `${hh}:${mm}`;
+      }
+
+      // mostrar modal
+      function showModal(){
+        modal.style.display = 'flex';
+      }
+      // cerrar modal
+      function closeModal(){
+        modal.style.display = 'none';
+        currentEventId = null;
+      }
+
+      // submit del form -> crear o editar
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const title = document.getElementById('title').value.trim();
+        if(!title){ alert('El nombre del evento es obligatorio'); return; }
+
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const allDay = document.getElementById('allDay').checked;
+        let startTime = document.getElementById('startTime').value;
+        let endTime = document.getElementById('endTime').value;
+
+        if(!startDate || !endDate){ alert('Seleccioná fecha de inicio y finalización'); return; }
+
+        let start, end;
+        if(allDay){
+          // all day make whole-day events (FullCalendar treats allDay true with date strings)
+          start = startDate;
+          // end in fullcalendar allDay should be next day to include end date -> add 1 day
+          const endDt = new Date(endDate);
+          endDt.setDate(endDt.getDate() + 1);
+          end = endDt.toISOString().split('T')[0];
+        } else {
+          if(!startTime || !endTime){ alert('Seleccioná hora de inicio y finalización'); return; }
+          start = new Date(`${startDate}T${startTime}`);
+          end = new Date(`${endDate}T${endTime}`);
+          if(end < start){ alert('La fecha/hora de finalización debe ser posterior a la de inicio'); return; }
+          start = start.toISOString();
+          end = end.toISOString();
+        }
+
+        const extended = {
+          description: document.getElementById('description').value.trim(),
+          calendar: document.getElementById('calendarSelect').value,
+          retira: document.getElementById('retira').value.trim(),
+          registra: document.getElementById('registra').value.trim(),
+          lugar: document.getElementById('lugar').value,
+          items: items,
+          emailReminder: document.getElementById('emailReminder').checked,
+          addOrganizer: document.getElementById('addOrganizer').checked,
+          curso: document.getElementById('curso').value
+        };
+
+        if(currentEventId){
+          // editar evento
+          const ev = calendar.getEventById(currentEventId);
+          if(ev){
+            ev.setProp('title', title);
+            ev.setStart(allDay ? start : start);
+            ev.setEnd(allDay ? end : end);
+            ev.setAllDay(allDay);
+            ev.setExtendedProp('description', extended.description);
+            ev.setExtendedProp('calendar', extended.calendar);
+            ev.setExtendedProp('retira', extended.retira);
+            ev.setExtendedProp('registra', extended.registra);
+            ev.setExtendedProp('lugar', extended.lugar);
+            ev.setExtendedProp('items', extended.items);
+            ev.setExtendedProp('emailReminder', extended.emailReminder);
+            ev.setExtendedProp('addOrganizer', extended.addOrganizer);
+            ev.setExtendedProp('curso', extended.curso);
+          }
+        } else {
+          // crear nuevo (id generada)
+          const id = 'evt-' + Date.now();
+          calendar.addEvent({
+            id,
+            title,
+            start,
+            end,
+            allDay: allDay,
+            extendedProps: extended
+          });
+        }
+
+        persistEvents();
+        closeModal();
+      });
+
+      // eliminar evento
+      deleteBtn.addEventListener('click', () => {
+        if(!currentEventId) return;
+        if(!confirm('¿Eliminar este evento?')) return;
+        const ev = calendar.getEventById(currentEventId);
+        if(ev) ev.remove();
+        persistEvents();
+        closeModal();
+      });
+
+      // cancelar
+      document.getElementById('cancelBtn').addEventListener('click', () => {
+        closeModal();
+      });
+
+      // cerrar modal si clickean fuera del modal
+      modal.addEventListener('click', (e) => {
+        if(e.target === modal) closeModal();
+      });
+
+    }); // fin DOMContentLoaded
+
+    // util: para ver en edit
+    function formatDateInput(d){
+      if(!d) return '';
+      const dt = new Date(d);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth()+1).padStart(2,'0');
+      const day = String(dt.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+
+    // Exponer formatText a window para botones
+    window.formatText = formatText;
+
+  </script>
+</body>
+</html>

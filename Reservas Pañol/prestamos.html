@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Préstamos - Pañol Escolar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .prestamo {
+      background: white;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 700px;
+    }
+    p { margin: 5px 0; }
+    .acciones {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    button {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .editar {
+      background: #f1c40f;
+      color: white;
+    }
+    .eliminar {
+      background: #e74c3c;
+      color: white;
+    }
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      background: #3498db;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    a:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de Préstamos Registrados</h1>
+  <div id="listaPrestamos"></div>
+  <a href="registro.html">Registrar nuevo préstamo</a>
+
+  <script>
+    const lista = document.getElementById('listaPrestamos');
+    let prestamos = JSON.parse(localStorage.getItem('prestamos')) || [];
+
+    function mostrarPrestamos() {
+      lista.innerHTML = "";
+
+      if (prestamos.length === 0) {
+        lista.innerHTML = "<p style='text-align:center;'>No hay préstamos registrados aún.</p>";
+        return;
+      }
+
+      prestamos.forEach((p, i) => {
+        const div = document.createElement('div');
+        div.className = 'prestamo';
+        div.innerHTML = `
+          <p><strong>${i+1}.</strong> <strong>${p.nombreRetira}</strong> (${p.curso})</p>
+          <p><strong>Registrado por:</strong> ${p.registradoPor}</p>
+          <p><strong>Insumos:</strong> ${p.insumos}</p>
+          <p><strong>Fecha:</strong> ${p.fecha}</p>
+          <p><strong>Hora de devolución:</strong> ${p.hora}</p>
+          <div class="acciones">
+            <button class="editar" onclick="editarPrestamo(${i})">Editar</button>
+            <button class="eliminar" onclick="eliminarPrestamo(${i})">Eliminar</button>
+          </div>
+        `;
+        lista.appendChild(div);
+      });
+    }
+
+    function eliminarPrestamo(index) {
+      if (confirm("¿Seguro que querés eliminar este préstamo?")) {
+        prestamos.splice(index, 1);
+        localStorage.setItem('prestamos', JSON.stringify(prestamos));
+        mostrarPrestamos();
+      }
+    }
+
+    function editarPrestamo(index) {
+      const p = prestamos[index];
+      const nuevoNombre = prompt("Nombre y Apellido del que retira:", p.nombreRetira);
+      const nuevoCurso = prompt("Curso:", p.curso);
+      const nuevoRegistradoPor = prompt("Registrado por:", p.registradoPor);
+      const nuevosInsumos = prompt("Insumos que lleva:", p.insumos);
+      const nuevaFecha = prompt("Fecha (AAAA-MM-DD):", p.fecha);
+      const nuevaHora = prompt("Hora de devolución (HH:MM):", p.hora);
+
+      prestamos[index] = {
+        nombreRetira: nuevoNombre || p.nombreRetira,
+        curso: nuevoCurso || p.curso,
+        registradoPor: nuevoRegistradoPor || p.registradoPor,
+        insumos: nuevosInsumos || p.insumos,
+        fecha: nuevaFecha || p.fecha,
+        hora: nuevaHora || p.hora
+      };
+
+      localStorage.setItem('prestamos', JSON.stringify(prestamos));
+      mostrarPrestamos();
+      alert("✅ Préstamo actualizado correctamente.");
+    }
+
+    mostrarPrestamos();
+  </script>
+</body>
+</html>

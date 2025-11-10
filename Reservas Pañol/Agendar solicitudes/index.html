@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar solicitud</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <div class="">
+        <h1>agendar nueva solicitud</h1>
+        <p>Ingresar los datos tal como los brinde el estudiante. Recordar verificar curso, división y horario antes de confirmar.</p>
+    </div>
+    <div class="formulario">
+            <label for="nombreApellido">Nombre y Apellido</label>
+            <input type="text" placeholder="Ingrese nombre y apellido" required>
+
+            <label for="cursoDivision">Curso y División</label>
+            <select>
+                <option value="1° 1°">1° 1°</option>
+                <option value="1° 2°">1° 2°</option>
+                <option value="1° 3°">1° 3°</option>
+                <option value="2° 1°">2° 1°</option>
+                <option value="2° 2°">2° 2°</option>
+                <option value="2° 3°">2° 3°</option>
+                <option value="3° 1°">3° 1°</option>
+                <option value="3° 2°">3° 2°</option>
+                <option value="3° 3°">3° 3°</option>
+                <option value="4° 1°">4° 1°</option>
+                <option value="4° 2°">4° 2°</option>
+                <option value="4° 3°">4° 3°</option>
+                <option value="5° 1°">5° 1°</option>
+                <option value="5° 2°">5° 2°</option>
+                <option value="5° 3°">5° 3°</option>
+                <option value="6° 1°">6° 1°</option>
+                <option value="6° 2°">6° 2°</option>
+                <option value="6° 3°">6° 3°</option>
+                <option value="7° 1°">7° 1°</option>
+                <option value="7° 2°">7° 2°</option>
+                <option value="7° 3°">7° 3°</option>
+            </select>
+            <label for="insumos">Insumos</label>
+            <input type="text" id="insumos" placeholder="Insumos" required>
+            <label for="dia_horario">Día y Horario</label>
+            <input type="datetime-local" id="dia_horario" required>
+
+            <button>agendar</button>
+        
+    </div>
+</body>
+</html>
